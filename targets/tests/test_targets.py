@@ -138,3 +138,31 @@ class VerificationTests(TestCase):
     def test_dns_record_format(self):
         self.assertEqual(self.target.dns_record_name, "_ndscan-verification.c.fr")
         self.assertTrue(self.target.dns_record_value.startswith("ndscan-verification="))
+
+
+class OwnershipSkipTests(TestCase):
+    def setUp(self):
+        owner = User.objects.create_user("e@example.com", "x")
+        self.target = Target.objects.create(owner=owner, url="https://e.fr", hostname="e.fr")
+
+    @override_settings(DEBUG=False, NDSCAN_SKIP_OWNERSHIP_CHECK=False)
+    def test_unverified_target_blocks_active_scans(self):
+        self.assertFalse(self.target.active_scans_allowed)
+
+    @override_settings(DEBUG=True, NDSCAN_SKIP_OWNERSHIP_CHECK=True)
+    def test_skip_allows_active_scans_in_debug(self):
+        self.assertTrue(self.target.active_scans_allowed)
+
+    @override_settings(DEBUG=False, NDSCAN_SKIP_OWNERSHIP_CHECK=True)
+    def test_skip_ignored_outside_debug(self):
+        self.assertFalse(self.target.active_scans_allowed)
+
+    def test_settings_refuse_skip_without_debug(self):
+        import os, subprocess, sys
+        env = {**os.environ, "NDSCAN_DEBUG": "0", "NDSCAN_SKIP_OWNERSHIP_CHECK": "1", "NDSCAN_SECRET_KEY": "x" * 50}
+        result = subprocess.run(
+            [sys.executable, "-c", "import django, os; os.environ['DJANGO_SETTINGS_MODULE']='config.settings'; django.setup()"],
+            env=env, capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("NDSCAN_SKIP_OWNERSHIP_CHECK", result.stderr)

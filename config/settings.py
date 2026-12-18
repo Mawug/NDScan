@@ -76,6 +76,7 @@ TEMPLATES = [
                 "django.template.context_processors.i18n",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "core.context_processors.ndscan",
             ],
         },
     },
@@ -163,6 +164,13 @@ CELERY_WORKER_PREFETCH_MULTIPLIER = 1
 # (D-011, D-012), on autorise explicitement quelques hôtes de test.
 NDSCAN_ALLOW_PRIVATE_TARGETS = env_bool("NDSCAN_ALLOW_PRIVATE_TARGETS", False)
 NDSCAN_LOCAL_TEST_HOSTS = env_list("NDSCAN_LOCAL_TEST_HOSTS", "juice-shop,dvwa")
+
+# Exception temporaire (D-023) : en phase de test locale, la preuve de
+# propriété n'est pas exigée pour les analyses actives. Interdit hors mode
+# développement : à désactiver avant toute publication.
+NDSCAN_SKIP_OWNERSHIP_CHECK = env_bool("NDSCAN_SKIP_OWNERSHIP_CHECK", False)
+if NDSCAN_SKIP_OWNERSHIP_CHECK and not DEBUG:
+    raise ImproperlyConfigured("NDSCAN_SKIP_OWNERSHIP_CHECK n'est autorisé qu'avec NDSCAN_DEBUG=1.")
 
 # Limites anti-abus (D-020, M9).
 NDSCAN_MAX_TARGETS_PER_USER = int(env("NDSCAN_MAX_TARGETS_PER_USER", "10"))

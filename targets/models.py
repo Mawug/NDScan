@@ -33,8 +33,16 @@ class Target(models.Model):
 
     @property
     def is_verified(self):
-        """Les tests actifs ne sont autorisés que si True (D-009)."""
         return self.verified_at is not None
+
+    @property
+    def active_scans_allowed(self):
+        """Seul critère à utiliser avant toute analyse active (D-009).
+
+        L'exception NDSCAN_SKIP_OWNERSHIP_CHECK (D-023) ne vaut qu'en
+        développement ; les réglages refusent de démarrer sinon.
+        """
+        return self.is_verified or (settings.DEBUG and settings.NDSCAN_SKIP_OWNERSHIP_CHECK)
 
     @property
     def dns_record_name(self):

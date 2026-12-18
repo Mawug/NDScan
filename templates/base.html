@@ -29,6 +29,7 @@
     </nav>
   </header>
   <main class="container">
+    {% if ndscan_skip_ownership %}<p class="msg msg-error">{% translate "Mode test : la vérification de propriété est désactivée. À réactiver avant toute publication." %}</p>{% endif %}
     {% for message in messages %}<p class="msg msg-{{ message.tags }}">{{ message }}</p>{% endfor %}
     {% block content %}{% endblock %}
   </main>

@@ -3,7 +3,9 @@
 {% block content %}
 <section class="card">
   <h1>{{ target.url }}</h1>
-  {% if target.is_verified %}
+  {% if target.active_scans_allowed and not target.is_verified %}
+    <p class="badge wait">{% translate "Propriété non vérifiée : analyses actives autorisées en mode test uniquement." %}</p>
+  {% elif target.is_verified %}
     <p class="badge ok">{% blocktranslate with m=target.get_verification_method_display %}Propriété vérifiée ({{ m }}).{% endblocktranslate %}</p>
     <p>{% translate "Le bilan passif et les analyses actives seront disponibles ici dans le prochain lot." %}</p>
   {% else %}

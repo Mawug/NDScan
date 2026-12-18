@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 22:43+0000\n"
+"POT-Creation-Date: 2026-12-18 23:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,11 +61,11 @@ msgstr "Welcome to NDSCan."
 msgid "Trop de tentatives. Réessayez dans quelques minutes."
 msgstr "Too many attempts. Please try again in a few minutes."
 
-#: config/settings.py:128
+#: config/settings.py:129
 msgid "Français"
 msgstr "Français"
 
-#: config/settings.py:128
+#: config/settings.py:129
 msgid "English"
 msgstr "English"
 
@@ -196,12 +196,29 @@ msgstr "Already registered?"
 msgid "Mes sites"
 msgstr "My sites"
 
+#: templates/base.html:32
+msgid ""
+"Mode test : la vérification de propriété est désactivée. À réactiver avant "
+"toute publication."
+msgstr ""
+"Test mode: ownership verification is disabled. Re-enable it before any "
+"public release."
+
 #: templates/targets/detail.html:7
+#, fuzzy
+#| msgid ""
+#| "Propriété vérifiée. Les analyses actives sont maintenant disponibles."
+msgid ""
+"Propriété non vérifiée : analyses actives autorisées en mode test "
+"uniquement."
+msgstr "Ownership not verified: active scans allowed in test mode only."
+
+#: templates/targets/detail.html:9
 #, python-format
 msgid "Propriété vérifiée (%(m)s)."
 msgstr "Ownership verified (%(m)s)."
 
-#: templates/targets/detail.html:8
+#: templates/targets/detail.html:10
 msgid ""
 "Le bilan passif et les analyses actives seront disponibles ici dans le "
 "prochain lot."
@@ -209,11 +226,11 @@ msgstr ""
 "The passive check and active scans will be available here in the next "
 "release."
 
-#: templates/targets/detail.html:10
+#: templates/targets/detail.html:12
 msgid "Propriété non vérifiée"
 msgstr "Ownership not verified"
 
-#: templates/targets/detail.html:11
+#: templates/targets/detail.html:13
 msgid ""
 "Sans vérification, seul le bilan passif sera disponible. Pour débloquer les "
 "analyses actives, prouvez que ce site vous appartient avec l'une des deux "
@@ -222,27 +239,27 @@ msgstr ""
 "Without verification, only the passive check is available. To unlock active "
 "scans, prove that you own this site using one of the two methods below."
 
-#: templates/targets/detail.html:12
+#: templates/targets/detail.html:14
 msgid "Méthode 1 : enregistrement DNS"
 msgstr "Method 1: DNS record"
 
-#: templates/targets/detail.html:13
+#: templates/targets/detail.html:15
 msgid "Ajoutez un enregistrement TXT :"
 msgstr "Add a TXT record:"
 
-#: templates/targets/detail.html:15
+#: templates/targets/detail.html:17
 msgid "Méthode 2 : fichier sur le site"
 msgstr "Method 2: file on the website"
 
-#: templates/targets/detail.html:16
+#: templates/targets/detail.html:18
 msgid "Publiez un fichier texte à cette adresse, contenant uniquement :"
 msgstr "Publish a text file at this address, containing only:"
 
-#: templates/targets/detail.html:20
+#: templates/targets/detail.html:22
 msgid "Vérifier maintenant"
 msgstr "Verify now"
 
-#: templates/targets/detail.html:24
+#: templates/targets/detail.html:26
 msgid "Supprimer ce site"
 msgstr "Delete this site"
 
