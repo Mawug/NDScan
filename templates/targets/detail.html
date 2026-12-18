@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ target.hostname }} · NDSCan{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ target.url }}</h1>
+  {% if target.is_verified %}
+    <p class="badge ok">{% blocktranslate with m=target.get_verification_method_display %}Propriété vérifiée ({{ m }}).{% endblocktranslate %}</p>
+    <p>{% translate "Le bilan passif et les analyses actives seront disponibles ici dans le prochain lot." %}</p>
+  {% else %}
+    <p class="badge wait">{% translate "Propriété non vérifiée" %}</p>
+    <p>{% translate "Sans vérification, seul le bilan passif sera disponible. Pour débloquer les analyses actives, prouvez que ce site vous appartient avec l'une des deux méthodes suivantes." %}</p>
+    <h2>{% translate "Méthode 1 : enregistrement DNS" %}</h2>
+    <p>{% translate "Ajoutez un enregistrement TXT :" %}</p>
+    <pre>{{ target.dns_record_name }}  TXT  "{{ target.dns_record_value }}"</pre>
+    <h2>{% translate "Méthode 2 : fichier sur le site" %}</h2>
+    <p>{% translate "Publiez un fichier texte à cette adresse, contenant uniquement :" %}</p>
+    <pre>{{ target.file_url }}
+{{ target.verification_token }}</pre>
+    <form method="post" action="{% url 'targets:verify' target.pk %}">
+      {% csrf_token %}<button type="submit">{% translate "Vérifier maintenant" %}</button>
+    </form>
+  {% endif %}
+  <form method="post" action="{% url 'targets:delete' target.pk %}" class="danger-zone">
+    {% csrf_token %}<button type="submit" class="secondary">{% translate "Supprimer ce site" %}</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+# Environnement LOCAL de développement et de test (D-011, D-012).
+# Ne pas utiliser tel quel en production.
+name: ndscan
+
+services:
+  db:
+    image: postgres:17-alpine
+    env_file: .env
+    volumes: [db-data:/var/lib/postgresql/data]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    networks: [backend]
+
+  web:
+    build: .
+    env_file: .env
+    ports: ["127.0.0.1:8000:8000"]   # accessible uniquement depuis ta machine
+    volumes: [".:/app"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+    networks: [backend, lab]
+
+  worker:
+    build: .
+    env_file: .env
+    command: celery -A config worker --loglevel=info --concurrency=2
+    volumes: [".:/app"]
+    depends_on: [db, redis]
+    networks: [backend, lab]
+
+  # Cibles volontairement vulnérables, sur un réseau séparé (D-012).
+  # Démarrage : docker compose --profile lab up
+  juice-shop:
+    image: bkimminich/juice-shop
+    networks: [lab]
+    profiles: [lab]
+
+  dvwa:
+    image: vulnerables/web-dvwa
+    networks: [lab]
+    profiles: [lab]
+
+networks:
+  backend:
+  lab:
+    internal: true   # les cibles de test n'ont pas accès à Internet
+
+volumes:
+  db-data:

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Inscription" %} · NDSCan{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>{% translate "Créer un compte" %}</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% translate "Créer mon compte" %}</button>
+  </form>
+  <p>{% translate "Déjà inscrit ?" %} <a href="{% url 'accounts:login' %}">{% translate "Se connecter" %}</a></p>
+</section>
+{% endblock %}

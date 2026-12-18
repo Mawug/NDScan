@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Mes sites" %} · NDSCan{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{% translate "Analyser un site" %}</h1>
+  <form method="post" action="{% url 'targets:add' %}" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% translate "Ajouter" %}</button>
+  </form>
+</section>
+<section class="card">
+  <h2>{% translate "Mes sites" %}</h2>
+  {% if targets %}
+  <table>
+    <thead><tr><th>{% translate "Adresse" %}</th><th>{% translate "Propriété" %}</th><th>{% translate "Ajouté le" %}</th></tr></thead>
+    <tbody>
+    {% for t in targets %}
+      <tr>
+        <td><a href="{% url 'targets:detail' t.pk %}">{{ t.url }}</a></td>
+        <td>{% if t.is_verified %}<span class="badge ok">{% translate "Vérifiée" %}</span>{% else %}<span class="badge wait">{% translate "Non vérifiée" %}</span>{% endif %}</td>
+        <td>{{ t.created_at|date:"SHORT_DATE_FORMAT" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>{% translate "Aucun site pour l'instant. Saisissez l'adresse de votre site ci-dessus." %}</p>
+  {% endif %}
+</section>
+{% endblock %}
